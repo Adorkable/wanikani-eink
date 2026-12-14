@@ -1,0 +1,45 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: gofmt
+        working-directory: backend
+        run: |
+          unformatted="$(gofmt -l .)"
+          if [ -n "$unformatted" ]; then echo "Not gofmt-ed:"; echo "$unformatted"; exit 1; fi
+
+      - name: go vet (host and device targets)
+        working-directory: backend
+        run: |
+          go vet ./...
+          GOOS=linux GOARCH=arm GOARM=7 go vet ./...
+
+      - name: go test
+        working-directory: backend
+        run: go test -race ./...
+
+      - name: QML logic tests
+        run: node --test 'app/test/*.test.mjs'
+
+      - name: Kindle package builds
+        run: ./build-kindle.sh

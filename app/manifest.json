@@ -1,0 +1,8 @@
+{
+  "id": "wanikani",
+  "name": "WaniKani",
+  "loadsBackend": true,
+  "entry": "/qml/Main.qml",
+  "supportsScaling": true,
+  "canHaveMultipleFrontends": false
+}

@@ -1,0 +1,15 @@
+<RCC>
+    <qresource prefix="/">
+        <file>qml/Main.qml</file>
+        <file>qml/Btn.qml</file>
+        <file>qml/Keyboard.qml</file>
+        <file>qml/AnswerSheet.qml</file>
+        <file>qml/SettingsScreen.qml</file>
+        <file>qml/Editor.qml</file>
+        <file>qml/TokenEntry.qml</file>
+        <file>qml/Toggle.qml</file>
+        <file>qml/romaji.js</file>
+        <file>qml/viewrules.js</file>
+        <file>fonts/NotoSansJP-Regular.otf</file>
+    </qresource>
+</RCC>

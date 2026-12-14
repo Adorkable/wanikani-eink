@@ -1,0 +1,74 @@
+# Push a tag equal to the VERSION file (e.g. 0.5.0, no "v") to build both
+# packages and attach them to a GitHub Release. Run it by hand (Actions >
+# Release > Run workflow) to get the zips as a workflow artifact without
+# publishing a release.
+name: Release
+
+on:
+  push:
+    tags: ['[0-9]+.[0-9]+.[0-9]+*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Tag matches VERSION
+        if: github.ref_type == 'tag'
+        run: |
+          want="$(tr -d ' \r\n' < VERSION)"
+          if [ "$GITHUB_REF_NAME" != "$want" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match the VERSION file ($want)."; exit 1
+          fi
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Qt rcc (from PySide6)
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install --quiet PySide6-Essentials
+
+      - name: Build Kindle package
+        run: ./build-kindle.sh
+
+      - name: Build reMarkable package
+        run: ./build-remarkable.sh
+
+      - name: Zip
+        id: zip
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then ver="$GITHUB_REF_NAME"; else ver="$(git rev-parse --short HEAD)"; fi
+          mkdir dist
+          (cd build/kindle && zip -qr "../../dist/wanikani-kindle-$ver.zip" wanikani)
+          cp install-remarkable.sh build/remarkable/
+          (cd build/remarkable && zip -qr "../../dist/wanikani-remarkable-$ver.zip" wanikani install-remarkable.sh)
+          ls -l dist
+
+      - name: Publish release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --verify-tag --generate-notes --title "$GITHUB_REF_NAME"
+
+      - name: Upload zips (manual run)
+        if: github.ref_type != 'tag'
+        uses: actions/upload-artifact@v5
+        with:
+          name: packages
+          path: dist/*.zip

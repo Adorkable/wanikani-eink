@@ -1,0 +1,5 @@
+# LF everywhere: Go tooling expects it, and the shell scripts run on the
+# devices (busybox sh), where CRLF breaks them.
+* text=auto eol=lf
+*.otf binary
+*.png binary

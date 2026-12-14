@@ -1,0 +1,10 @@
+{
+	"items": [
+		{
+			"name": "WaniKani reviews",
+			"priority": 0,
+			"exitmenu": true,
+			"action": "/bin/sh /mnt/us/extensions/wanikani/launch.sh"
+		}
+	]
+}
