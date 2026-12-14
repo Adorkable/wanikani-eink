@@ -67,18 +67,6 @@ Runs inside the reMarkable interface through [xovi + AppLoad](https://github.com
 To update the app later, get the new version (download or `./build-remarkable.sh`) and run `./install-remarkable.sh` again, then tap
 **reload** in AppLoad.
 
-### Changing the API token
-
-The token is only entered on the tablet; nothing token-related goes over SSH.
-
-**Paste instead of typing:** while the token screen is open, it shows an
-address such as `http://10.11.99.1:8735` (USB cable) or your tablet's wifi
-address, plus a 4-digit code. Open it in a browser on your computer, paste the
-token, enter the code and press Save. The tablet checks the token with
-WaniKani and the page tells you the result. The page only exists while the
-token screen is open (at most 10 minutes), closes after a save or after 5 wrong
-codes, and gets a new code each time.
-
 ## **Kindle Paperwhite 2**
 Native app launched from [KUAL](https://www.mobileread.com/forums/showthread.php?t=203326).
 
@@ -92,6 +80,18 @@ Native app launched from [KUAL](https://www.mobileread.com/forums/showthread.php
 3. Open KUAL and tap **WaniKani**.
 
 To update the app later, copy the new `wanikani/` folder over the old one.
+
+# Changing the API token
+
+The token is only entered on the tablet; nothing token-related goes over SSH.
+
+**Paste instead of typing:** while the token screen is open, it shows an
+address such as `http://10.11.99.1:8735` (USB cable) or your device's wifi
+address, plus a 4-digit code. Open it in a browser on your computer, paste the
+token, enter the code and press Save. The device checks the token with
+WaniKani and the page tells you the result. The page only exists while the
+token screen is open (at most 10 minutes), closes after a save or after 5 wrong
+codes, and gets a new code each time.
 
 # Acknowledgement
 Made using AI.
